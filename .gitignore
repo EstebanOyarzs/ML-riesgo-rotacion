@@ -26,6 +26,11 @@ build/
 .ipynb_checkpoints/
 *.ipynb
 
+# ── Archivos de presentación y dashboard (datos internos) ────────────────────
+*.pptx
+*.pptm
+*.pbix
+
 # ── OS ───────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db

@@ -10,7 +10,7 @@ Pipeline de datos e inteligencia artificial que transforma registros administrat
 
 **Procesamiento ETL:** Un proceso automatizado limpia, cruza y enriquece los datos: detecta salidas voluntarias comparando la dotación mes a mes, excluye jubilaciones y despidos, calcula variables derivadas de salario, antigüedad, estacionalidad y comportamiento histórico, y codifica las variables categóricas para que el modelo pueda procesarlas.
 
-**Modelo de IA:** Un modelo XGBoost aprende los patrones que preceden a una renuncia voluntaria a partir de 8 años de historia. Se entrena de forma separada por entidad para capturar diferencias estructurales en la tasa de rotación. La validación es walk-forward temporal — el modelo siempre se evalúa prediciendo períodos que no vio durante el entrenamiento.
+**Modelo de IA:** Un modelo XGBoost aprende los patrones que preceden a una renuncia voluntaria a partir del historial disponible. Se entrena de forma separada por entidad organizacional para capturar diferencias estructurales en la tasa de rotación. La validación es walk-forward temporal — el modelo siempre se evalúa prediciendo períodos que no vio durante el entrenamiento.
 
 **Scoring mensual:** Cada mes el modelo asigna a cada empleado activo una probabilidad de renuncia y un nivel de riesgo (Alto / Medio / Bajo).
 
@@ -32,8 +32,8 @@ Pipeline de datos e inteligencia artificial que transforma registros administrat
 
 ## Variables del modelo (32 en total)
 
-| Categoría | Variables clave | Peso |
-|-----------|----------------|------|
+| Categoría | Variables clave | Peso aproximado |
+|-----------|----------------|-----------------|
 | Tiempo / Estacionalidad | Antigüedad, meses en empresa, edad, mes del año | 22% |
 | Evaluación de desempeño | Alto desempeño sin aumento, nota histórica, tendencia | 21% |
 | Perfil laboral | Tipo contrato, sindicato, función, sociedad, área | 21% |
@@ -44,14 +44,15 @@ Pipeline de datos e inteligencia artificial que transforma registros administrat
 
 ## Rendimiento del modelo
 
-| Entidad | AUC-ROC | Referencia |
-|---------|---------|-----------|
-| Chilquín | 0.63 | 0.50 = azar / 1.0 = perfecto |
-| Filiales | 0.69 | |
+| Métrica | Resultado |
+|---------|-----------|
+| AUC-ROC | 0.63 – 0.69 según entidad |
+| Referencia | 0.50 = azar / 1.0 = perfecto |
+| Nivel | Moderado-bueno, rango típico en proyectos de RRHH |
 
-El **10% de empleados con mayor score concentra el 75.5% de todas las renuncias voluntarias reales** en los últimos 8 años de historia.
+El **10% de empleados con mayor score concentra el 75% de todas las renuncias voluntarias reales** en el historial disponible.
 
-Un empleado marcado como Riesgo Alto tiene **6,6 veces más probabilidad de renunciar** que el promedio histórico.
+Un empleado marcado como Riesgo Alto tiene aproximadamente **6 veces más probabilidad de renunciar** que el promedio histórico.
 
 ---
 
@@ -101,7 +102,7 @@ pip install -r requirements.txt
 
 ### 3. Configurar credenciales PostgreSQL
 
-Crear un archivo `.env` en la raíz del proyecto (nunca subir este archivo a GitHub):
+Crear un archivo `.env` en la raíz del proyecto:
 
 ```
 PG_HOST=localhost
@@ -111,8 +112,6 @@ PG_USER=postgres
 PG_PASSWORD=tu_password
 ```
 
-O bien definir las variables de entorno directamente en el sistema.
-
 ### 4. Agregar datos de entrada
 
 Colocar los siguientes archivos en `data/raw/`:
@@ -120,7 +119,7 @@ Colocar los siguientes archivos en `data/raw/`:
 | Archivo | Descripción |
 |---------|-------------|
 | `historial_dotacion.xlsx` | Dotación mensual histórica |
-| `Ceses.xlsx` | Registro de desvinculaciones (hoja `2014-2025`) |
+| `Ceses.xlsx` | Registro de desvinculaciones |
 | `evaluacion_desempeño.xlsx` | Evaluaciones anuales de desempeño |
 | `Descripcion_cargos.xlsx` | Descripción y familia de cada cargo |
 
@@ -171,4 +170,4 @@ Para aumentar la precisión del modelo (AUC actual: 0.63–0.69):
 
 - Los datos de empleados no están incluidos en este repositorio.
 - El modelo detecta señales de riesgo, no certezas. Un score alto indica que el perfil del empleado es estadísticamente similar al de personas que han renunciado — no garantiza que vaya a renunciar.
-- El modelo predice renuncias voluntarias (Art. 159 N°1 y N°2). No predice despidos, jubilaciones ni vencimientos de contrato.
+- El modelo predice renuncias voluntarias (Art. 159 N°1 y N°2 legislación laboral chilena). No predice despidos, jubilaciones ni vencimientos de contrato.

@@ -80,7 +80,7 @@ def banner():
     """Imprime el banner inicial del pipeline."""
     print("\n" + "=" * 70)
     print("  PIPELINE DE PREDICCIÓN DE RIESGO DE ROTACIÓN DE PERSONAL")
-    print("  Empresa Electrica Chilena - Modelo XGBoost + Validacion Temporal")
+    print("  Modelo XGBoost + Validacion Temporal")
     print("=" * 70)
     print(f"  Directorio de trabajo: {BASE_DIR}")
 
