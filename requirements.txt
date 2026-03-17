@@ -1,0 +1,24 @@
+# ============================================================
+# Requirements — Proyecto ML Dotación RRHH
+# Compatible con Python 3.10+ en Windows
+# ============================================================
+# Instalar con:
+#   py -m pip install -r requirements.txt
+# ============================================================
+
+# Datos y modelo
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.5.2
+xgboost==2.1.1
+joblib==1.4.2
+pyarrow==17.0.0
+
+# Visualización y Excel
+matplotlib==3.9.2
+seaborn==0.13.2
+openpyxl==3.1.5
+
+# PostgreSQL (requerido para el paso 6)
+# Si no se usa PostgreSQL, se puede omitir con: py main.py --sin-postgres
+psycopg2-binary==2.9.11
